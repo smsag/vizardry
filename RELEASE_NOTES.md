@@ -1,5 +1,9 @@
 ## Unreleased
 
+- **Product Compass: section names are headings.** Screen readers can jump
+  between Challenge, North Star, Solution & Test Ideas and Go-To-Market.
+- **Library build: `render(source, el, { toolbar: false })`** draws a canvas
+  without the header's buttons, and a `collapsed: true` one open.
 - **Linear keys in Mermaid diagrams.** In Reading view, a key in a node label
   of a drawn ` ```mermaid ` flowchart (`PSS2-105`) opens the issue's card in
   the sideleaf, by click or keyboard (Tab, then Enter or Space). This works

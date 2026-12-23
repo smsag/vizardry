@@ -72,7 +72,7 @@ export function renderCompass(
     const sec = root.createEl("div", { cls: "vzd-compass-section" });
     const head = sec.createEl("div", { cls: "vzd-compass-eyebrow" });
     head.createEl("span", { cls: "vzd-compass-num", text: String(n) });
-    head.createEl("span", { text: label });
+    head.createEl("span", { text: label, attr: { role: "heading", "aria-level": "3" } });
     return sec.createEl("div", { cls: "vzd-compass-body" });
   };
   const subLabel = (parent: HTMLElement, text: string): void => {
