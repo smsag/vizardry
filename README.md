@@ -1863,6 +1863,8 @@ It's a global toggle that applies live to all rendered canvases — no re-render
 </script>
 ```
 
+`Vizardry.render(source, host, { toolbar: false })` leaves out the header's buttons and draws a `collapsed: true` canvas open. The section names of a Product Compass are headings (`role="heading"`), so a page can build its own navigation from them.
+
 The canvases are read-only (no vault: links stay unresolved, nothing is written back). For the dark theme, put `theme-dark` on `<html>`. `getCanvases`, `whenSettled` and `exportCanvas` are the [export API](docs/vizardry-export-api.md); `Vizardry.version` names the release the script was built from.
 
 ## Syntax reference

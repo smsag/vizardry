@@ -21,4 +21,16 @@ describe("library render", () => {
     expect(render("type: swot\nblock: Strengths\n  Fast", host).error).toBeUndefined();
     expect(host.classList.contains("vizardry-error")).toBe(false);
   });
+
+  it("draws a collapsed canvas open and without buttons when the toolbar is off", () => {
+    const source = "type: swot\ncollapsed: true\nblock: Strengths\n  Fast";
+    const host = document.createElement("div");
+    render(source, host);
+    expect(host.classList.contains("vizardry-canvas--minimized")).toBe(true);
+    expect(host.querySelector(".vizardry-header button")).not.toBeNull();
+    render(source, host, { toolbar: false });
+    expect(host.classList.contains("vizardry-canvas--minimized")).toBe(false);
+    expect(host.querySelector(".vizardry-header button")).toBeNull();
+    expect(host.querySelector(".vizardry-title")).not.toBeNull();
+  });
 });

@@ -41,6 +41,11 @@ describe("renderCompass", () => {
     expect(eyebrows).toEqual(["1Challenge", "2North Star", "3Solution & Test Ideas", "4Go-To-Market / Pricing"]);
   });
 
+  it("marks the section names, without their numbers, as headings", () => {
+    const headings = Array.from(render(SRC).querySelectorAll('[role="heading"]'));
+    expect(headings.map(h => h.textContent)).toEqual(["Challenge", "North Star", "Solution & Test Ideas", "Go-To-Market / Pricing"]);
+  });
+
   it("renders forces, a problem, ideas, and gtm/pricing lines", () => {
     const el = render(SRC);
     expect(Array.from(el.querySelectorAll(".vzd-compass-force")).map(f => f.textContent)).toContain("Users abandon setup");

@@ -36,13 +36,18 @@ export interface RenderResult {
   error?: string;
 }
 
+export interface RenderOptions {
+  /** `false`: without the header's buttons. A `collapsed: true` canvas is drawn open, as nothing could open it. */
+  toolbar?: boolean;
+}
+
 /**
  * Draws one ```vizardry block's content into `el`, replacing what was there.
  * Synchronous; images and asynchronous parts settle later (`whenSettled`).
  * Never throws for a bad source: the canvas shows the error and the result
  * names it.
  */
-export function render(source: string, el: HTMLElement): RenderResult {
+export function render(source: string, el: HTMLElement, options: RenderOptions = {}): RenderResult {
   ensureSketchDefs(el.ownerDocument);
   el.empty();
   el.removeClass("vizardry-error");
@@ -50,6 +55,10 @@ export function render(source: string, el: HTMLElement): RenderResult {
   if (el.classList.contains("vizardry-error")) {
     const message = el.querySelector(".vizardry-error-message")?.textContent ?? "";
     return { error: message || "The canvas could not be drawn." };
+  }
+  if (options.toolbar === false) {
+    el.querySelectorAll(".vizardry-header-actions").forEach((actions) => actions.remove());
+    el.removeClass("vizardry-canvas--minimized");
   }
   return {};
 }
