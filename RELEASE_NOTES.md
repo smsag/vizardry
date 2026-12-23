@@ -1,4 +1,7 @@
-## Unreleased
+## 0.77.0
+
+Linear keys work in drawn Mermaid diagrams and no longer vanish from SVG
+canvases, and Product Compass sections are headings for screen readers.
 
 - **Product Compass: section names are headings.** Screen readers can jump
   between Challenge, North Star, Solution & Test Ideas and Go-To-Market.
