@@ -54,7 +54,7 @@
     "vitest": "^4.1.7"
   },
   "dependencies": {
-    "html-to-image": "^1.11.13",
+    "html-to-image": "^2.3.2",
     "marked": "^18.2.1",
     "perfect-freehand": "1.2.3"
   }
